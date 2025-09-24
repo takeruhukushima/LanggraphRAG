@@ -1,0 +1,5 @@
+.env
+.venv
+src/local_rag_system.egg-info
+__pycache__
+uv.lock

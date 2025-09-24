@@ -1,0 +1,70 @@
+[project]
+name = "local-rag-system"
+version = "0.1.0"
+description = "A RAG system that works with local files using LangChain and LangGraph"
+authors = [
+    {name = "Your Name", email = "you@example.com"}
+]
+readme = "README.md"
+requires-python = ">=3.11"
+
+dependencies = [
+    # Core LangChain packages
+    "langchain>=0.2.0",
+    "langchain-community>=0.2.0",
+    "langgraph>=0.6.5",
+    
+    # LLM integrations
+    "langchain-openai>=0.1.0",
+    "langchain-anthropic>=0.1.0",
+    "langchain-google-genai>=1.0.0",
+    
+    # Configuration and utilities
+    "pydantic-settings>=2.3.0",
+    "python-dotenv>=1.0.0",
+    "typing-extensions>=4.0.0",
+    
+    # Document processing - start with lightweight options
+    "pypdf>=3.0.0",           # For PDF files specifically
+    "python-docx>=0.8.11",   # For Word documents
+    "openpyxl>=3.1.0",       # For Excel files
+    
+    # Optional: Heavy-duty document processing (uncomment if needed)
+    # "unstructured[all-docs]>=0.14.0",
+    # "onnx>=1.16.0",
+    # "ml-dtypes>=0.4.0",
+]
+
+[project.optional-dependencies]
+# Development dependencies
+dev = [
+    "langgraph-cli[inmem]>=0.1.0",
+    "pytest>=7.0.0",
+    "black>=24.0.0",
+    "isort>=5.0.0",
+]
+
+# Heavy document processing (install only when needed)
+heavy-docs = [
+    "unstructured[all-docs]>=0.14.0",
+    "onnx>=1.16.0",
+    "ml-dtypes>=0.4.0",
+]
+
+# Advanced PDF processing
+advanced-pdf = [
+    "pdfplumber>=0.10.0",
+    "pymupdf>=1.23.0",
+]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.black]
+line-length = 88
+target-version = ['py311']
+
+[tool.isort]
+profile = "black"
+line_length = 88
